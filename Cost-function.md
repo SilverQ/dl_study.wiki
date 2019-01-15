@@ -22,27 +22,21 @@
 
 ***
 
-## 예제
-* 주어진 데이터가 아래와 같다.
+## 예제 : x와 y가 동일한 예제를 사용하여 기울기 w에 의한 cost 변화를 관찰한다.
 1. x = [1, 2, 3]
 2. y = [1, 2, 3]
-`def cost(x, y, w):`
-`    c = 0`
+
+```python
+def cost(x, y, w):
+    c = 0
     for i in range(len(x)):
         hx = w * x[i]
         c += (hx - y[i]) ** 2
     return c / len(x)
-
 x = [1, 2, 3]
 y = [1, 2, 3]
-
-# print(cost(x, y, 0))
-# print(cost(x, y, 1))
-# print(cost(x, y, 2))
-# print(cost(x, y, 3))
-
 for i in range(-30, 51):
     w = i / 10
     c = cost(x, y, w)
-#     print(w, c)
-    plt.plot(w, c, 'ro')`
+    plt.plot(w, c, 'ro')
+```
