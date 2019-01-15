@@ -20,7 +20,29 @@
 * 기울기와 y절편의 변화에 따라 값의 차이가 커지거나 작아지는 함수로 볼 수 있으며, 우리는 이를 비용 함수라 부른다.
 * ![수식](https://latex.codecogs.com/gif.latex?J%3D%5Cfrac%7B1%7D%7B2m%7D%5Csum%20%5Em%20_i%20%28h%28x%5Ei%29-y%5Ei%29%5E2)
 
+***
+
 ## 예제
 * 주어진 데이터가 아래와 같다.
-** x = [1, 2, 3]
-** y = [1, 2, 3]
+1. x = [1, 2, 3]
+2. y = [1, 2, 3]
+`def cost(x, y, w):
+    c = 0
+    for i in range(len(x)):
+        hx = w * x[i]
+        c += (hx - y[i]) ** 2
+    return c / len(x)
+
+x = [1, 2, 3]
+y = [1, 2, 3]
+
+# print(cost(x, y, 0))
+# print(cost(x, y, 1))
+# print(cost(x, y, 2))
+# print(cost(x, y, 3))
+
+for i in range(-30, 51):
+    w = i / 10
+    c = cost(x, y, w)
+#     print(w, c)
+    plt.plot(w, c, 'ro')`
