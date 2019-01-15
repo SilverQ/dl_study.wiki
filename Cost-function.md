@@ -26,8 +26,8 @@
 * 주어진 데이터가 아래와 같다.
 1. x = [1, 2, 3]
 2. y = [1, 2, 3]
-`def cost(x, y, w):
-    c = 0
+`def cost(x, y, w):`
+`    c = 0`
     for i in range(len(x)):
         hx = w * x[i]
         c += (hx - y[i]) ** 2
